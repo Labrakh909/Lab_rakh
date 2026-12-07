@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BY Lab-rakh 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Amiri:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, #52206f 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, #35104d 0%, transparent 40%),
+    linear-gradient(135deg, #10051c, #230b35, #10051c);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #c000ff;
+  filter: blur(130px);
+  opacity: .22;
+  animation: glowMove 7s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+.glow.one {
+  top: -100px;
+  left: -100px;
+}
+
+.glow.two {
+  bottom: -100px;
+  right: -100px;
+  background: #ff36b7;
+}
+
+@keyframes glowMove {
+  to {
+    transform: translate(100px, 80px);
+    opacity: .4;
+  }
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #160822;
+  animation: introOut 1.2s ease 2.5s forwards;
+}
+
+#intro h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(25px, 7vw, 55px);
+  color: #f4c7ff;
+  text-shadow: 0 0 20px #d34bff, 0 0 45px #a000ff;
+  letter-spacing: 5px;
+  animation: introIn 2s ease;
+}
+
+@keyframes introIn {
+  from { opacity: 0; letter-spacing: 20px; }
+  to { opacity: 1; letter-spacing: 5px; }
+}
+
+@keyframes introOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* MAIN */
+.main {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.panel {
+  width: min(90%, 520px);
+  padding: 35px 22px;
+  border: 1px solid #e4a2ff66;
+  border-radius: 28px;
+  background: #ffffff0b;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 45px #b000ff30;
+}
+
+h2 {
+  font-family: 'Cinzel Decorative', serif;
+  color: #f5d5ff;
+  font-size: clamp(18px, 5vw, 27px);
+  text-shadow: 0 0 15px #d45aff;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  border: 1px solid #e7a3ff;
+  border-radius: 15px;
+  background: #210d30;
+  color: white;
+  font-size: 17px;
+  text-align: center;
+  outline: none;
+}
+
+input::placeholder {
+  color: #d9b4e8;
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #a000ff, #f044c8);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 25px #d000ff70;
+  transition: .3s;
+}
+
+button:hover {
+  box-shadow: 0 0 35px #ff52d8;
+  filter: brightness(1.2);
+}
+
+/* NAME */
+#result {
+  display: none;
+  margin-top: 35px;
+  animation: nameEnter 2s ease forwards;
+}
+
+#ornament {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(22px, 6vw, 38px);
+  color: #ffd5ff;
+  text-shadow: 0 0 10px #ff5ce1, 0 0 30px #bc3cff;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  animation: shine 3s infinite alternate;
+}
+
+@keyframes nameEnter {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes shine {
+  from {
+    text-shadow: 0 0 10px #ff5ce1, 0 0 20px #bc3cff;
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 45px #e000ff;
+  }
+}
+
+/* HEARTS */
+.heart {
+  position: fixed;
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+  animation: heartFly linear forwards;
+  filter: drop-shadow(0 0 12px #ff5bdf);
+}
+
+@keyframes heartFly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+    opacity: 0;
+  }
+}
+
+/* DOLLS */
+.doll {
+  position: fixed;
+  z-index: 6;
+  font-size: clamp(35px, 6vw, 65px);
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px #f0aaff);
+  animation: dollFloat 3s infinite ease-in-out alternate;
+}
+
+@keyframes dollFloat {
+  from { transform: translateY(-10px) rotate(-8deg); }
+  to { transform: translateY(12px) rotate(8deg); }
+}
+
+/* SPARKLES */
+.sparkle {
+  position: fixed;
+  z-index: 3;
+  color: #ffe1ff;
+  pointer-events: none;
+  animation: sparkle 2s infinite alternate;
+  text-shadow: 0 0 12px white;
+}
+
+@keyframes sparkle {
+  from { opacity: .2; transform: scale(.5) rotate(0deg); }
+  to { opacity: 1; transform: scale(1.4) rotate(90deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div id="intro">
+  <h1>BY Lab-rakh</h1>
+</div>
+
+<div class="main">
+  <div class="panel" id="panel">
+    <h2>✧ Your Special Name ✧</h2>
+
+    <input
+      type="text"
+      id="nameInput"
+      placeholder="Write a name..."
+      maxlength="25"
+    >
+
+    <br>
+
+    <button onclick="showName()">✧ Reveal Name ✧</button>
+
+    <div id="result">
+      <div id="ornament"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DOLLS -->
+<div class="doll" style="top:8%;left:5%">🎀</div>
+<div class="doll" style="top:12%;right:6%">🧸</div>
+<div class="doll" style="bottom:10%;right:5%">🧚🏻‍♀️</div>
+<div class="doll" style="top:48%;left:2%">🐰</div>
+<div class="doll" style="top:48%;right:2%">🐻</div>
+
+<script>
+function showName() {
+  const input = document.getElementById("nameInput");
+  const name = input.value.trim();
+
+  if (!name) {
+    input.focus();
+    return;
+  }
+
+  document.getElementById("ornament").textContent =
+    "꧁༺ " + name + " ༻꧂";
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("panel").querySelector("h2").style.display = "none";
+  input.style.display = "none";
+  document.querySelector("button").style.display = "none";
+}
+
+/* BIG MOVING HEARTS */
+const hearts = ["💜", "💗", "💖", "💕", "💘", "💓", "🩷"];
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+  const side = Math.floor(Math.random() * 4);
+  let x = 0, y = 0;
+
+  if (side === 0) {
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "-100px";
+    y = window.innerHeight + 200;
+    x = (Math.random() - .5) * 500;
+  } else if (side === 1) {
+    heart.style.left = "-100px";
+    heart.style.top = Math.random() * 100 + "vh";
+    x = window.innerWidth + 200;
+    y = (Math.random() - .5) * 500;
+  } else if (side === 2) {
+    heart.style.left = "110vw";
+    heart.style.top = Math.random() * 100 + "vh";
+    x = -window.innerWidth - 200;
+    y = (Math.random() - .5) * 500;
+  } else {
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "110vh";
+    y = -window.innerHeight - 200;
+    x = (Math.random() - .5) * 500;
+  }
+
+  heart.style.setProperty("--x", x + "px");
+  heart.style.setProperty("--y", y + "px");
+  heart.style.setProperty("--r", (Math.random() * 100 - 50) + "deg");
+
+  const size = 65 + Math.random() * 75;
+  heart.style.fontSize = size + "px";
+
+  const duration = 5 + Math.random() * 5;
+  heart.style.animationDuration = duration + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), duration * 1000);
+}
+
+setInterval(createHeart, 350);
+
+/* SPARKLES */
+function createSparkle() {
+  const sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+  sparkle.textContent = "✦";
+  sparkle.style.left = Math.random() * 100 + "vw";
+  sparkle.style.top = Math.random() * 100 + "vh";
+  sparkle.style.fontSize = (12 + Math.random() * 22) + "px";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 3000);
+}
+
+setInterval(createSparkle, 500);
+
+/* ENTER KEY */
+document.getElementById("nameInput").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") showName();
+});
+</script>
+
+</body>
+</html>
